@@ -50,7 +50,11 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "Vibeko"
-    }
+      "shortcutName": "Vibeko",
+      "uninstallDisplayName": "Vibeko",
+      "deleteAppDataOnUninstall": false,
+      "menuCategory": false
+    },
+    "artifactName": "Vibeko-Windows-Setup.${ext}"
   }
 }
