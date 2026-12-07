@@ -9,7 +9,7 @@
     "build": "vite build",
     "desktop": "concurrently -k \"npm:dev\" \"npm:electron\"",
     "electron": "wait-on http://127.0.0.1:5173 && electron .",
-    "dist": "npm run build && electron-builder --win nsis"
+    "dist": "npm run build && electron-builder --win nsis --publish never"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",
