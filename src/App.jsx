@@ -2,10 +2,10 @@ import React, { useEffect, useRef, useState } from "react";
 import { Search, Compass, Gamepad2, Users, MessageCircle, UserRound, Settings, Plus, Play, ShieldCheck, Crown, Bell, ChevronRight, Sparkles, X, Ban, UserX, BadgeCheck, Coins, Package, Server, LogOut, Mic, Upload, CheckCircle2 } from "lucide-react";
 
 const initialGames = [
-  { id: 1, title: "Neon City", creator: "Vibeko", genre: "Приключения", players: 128, emoji: "🌆", color: "violet" },
-  { id: 2, title: "Sky Islands", creator: "CloudFox", genre: "Исследование", players: 84, emoji: "☁️", color: "blue" },
-  { id: 3, title: "Tiny Racers", creator: "PixelRoad", genre: "Гонки", players: 62, emoji: "🏎️", color: "orange" },
-  { id: 4, title: "Mystic Garden", creator: "LunaDev", genre: "Симулятор", players: 45, emoji: "🌿", color: "green" }
+  { id: 1, title: "Neon City", creator: "Vibeko", genre: "Приключения", players: 128, emoji: "🌆", color: "violet", cover: "https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=900&q=85", description: "Исследуй неоновый город и собирай энергетические сферы." },
+  { id: 2, title: "Sky Islands", creator: "CloudFox", genre: "Исследование", players: 84, emoji: "☁️", color: "blue", cover: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=900&q=85", description: "Путешествуй по парящим островам и собирай кристаллы." },
+  { id: 3, title: "Tiny Racers", creator: "PixelRoad", genre: "Гонки", players: 62, emoji: "🏎️", color: "orange", cover: "https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?w=900&q=85", description: "Проверь скорость и собирай бонусы на трассе." },
+  { id: 4, title: "Mystic Garden", creator: "LunaDev", genre: "Симулятор", players: 45, emoji: "🌿", color: "green", cover: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=900&q=85", description: "Исследуй волшебный лес и найди спрятанные светлячки." }
 ];
 const load = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } };
 
@@ -27,6 +27,10 @@ export default function App() {
   const [newGame, setNewGame] = useState(false);
   const [gameName, setGameName] = useState("");
   const [selected, setSelected] = useState(null);
+  const [playing, setPlaying] = useState(null);
+  const [editing, setEditing] = useState(null);
+  const [editTitle, setEditTitle] = useState("");
+  const [editDescription, setEditDescription] = useState("");
   const lastActivity = useRef(Date.now());
   const afkPaidSteps = useRef(0);
   const [afkStatus, setAfkStatus] = useState("Награда за AFK: через 15 минут бездействия");
@@ -103,8 +107,20 @@ export default function App() {
   function createGame(e) {
     e.preventDefault();
     if (!gameName.trim()) return;
-    setGames([{ id: Date.now(), title: gameName.trim(), creator: account.nickname, genre: "Новая игра", players: 0, emoji: "🎮", color: "violet" }, ...games]);
-    setGameName(""); setNewGame(false); setTab("discover"); setNotice("Игра добавлена в локальный каталог.");
+    const cover = ["https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=900&q=85","https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=900&q=85","https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?w=900&q=85","https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=900&q=85"][games.length % 4];
+    setGames([{ id: Date.now(), title: gameName.trim(), creator: account.nickname, genre: "Приключения", players: 0, emoji: "🎮", color: "violet", cover, description: "Новый мир, созданный в Vibeko." }, ...games]);
+    setGameName(""); setNewGame(false); setTab("discover"); setNotice("Место создано и сохранено на этом компьютере.");
+  }
+  function openEditor(game) {
+    setEditing(game); setEditTitle(game.title); setEditDescription(game.description || "");
+    setSelected(null);
+  }
+  function savePlace(e) {
+    e.preventDefault();
+    if (!editing || !editTitle.trim()) return;
+    const updated = { ...editing, title: editTitle.trim(), description: editDescription.trim() };
+    setGames(current => current.map(game => game.id === editing.id ? updated : game));
+    setEditing(null); setSelected(updated); setNotice("Изменения места сохранены.");
   }
 
   if (!account) return <div className="auth-wrap"><div className="auth-art"><div className="brand"><b className="mark">V</b> vibeko</div><div className="art-title"><small>ТВОЯ ИГРОВАЯ ВСЕЛЕННАЯ</small><h1>Миры без<br/><i>границ.</i></h1><p>Открывай игры, создавай свои миры и встречай друзей.</p></div><div className="art-emoji">🌌　🎮</div><footer>Играй. Создавай. Общайся.</footer></div><div className="auth-side"><form className="auth-form" onSubmit={auth}><small className="eyebrow">{mode === "login" ? "С ВОЗВРАЩЕНИЕМ" : "СОЗДАЙ СВОЙ АККАУНТ"}</small><h2>{mode === "login" ? "Снова в игре?" : "Добро пожаловать!"}</h2><p>{mode === "login" ? "Войди, чтобы продолжить приключение." : "Придумай ник и пароль для Vibeko."}</p><label>Никнейм<input value={nick} onChange={e => setNick(e.target.value)} placeholder="Твой никнейм"/></label><label>Пароль<input type="password" value={password} onChange={e => setPassword(e.target.value)} placeholder="Минимум 6 символов"/></label><button type="button" className={human ? "captcha checked" : "captcha"} onClick={() => setHuman(!human)}><span>{human ? "✓" : ""}</span> Я не робот <small>VIBEKO CHECK</small></button>{error && <div className="error">{error}</div>}<button className="primary full">{mode === "login" ? "Войти" : "Создать аккаунт"} <ChevronRight size={17}/></button><div className="switch">{mode === "login" ? "Впервые в Vibeko?" : "Уже есть аккаунт?"} <button type="button" onClick={() => { setMode(mode === "login" ? "register" : "login"); setHuman(false); }}>{mode === "login" ? "Создать аккаунт" : "Войти"}</button></div><small className="hint">ⓘ Демо-версия: данные хранятся локально на этом ПК.</small></form></div></div>;
@@ -125,13 +141,53 @@ export default function App() {
   <footer className="footer">Vibeko　•　Играй. Создавай. Общайся.</footer></main>
   {admin && owner && <div className="admin-shade"><aside className="admin-panel"><div className="admin-head"><div><small>♛ VIBEKO CONTROL</small><h2>Админ-панель</h2></div><button className="icon-btn" onClick={() => setAdmin(false)}><X/></button></div><div className="admin-search"><Search size={16}/><input value={adminSearch} onChange={e => setAdminSearch(e.target.value)} placeholder="Введи ник игрока..."/></div><div className="player-list">{people.filter(p => p.nickname.toLowerCase().includes(adminSearch.toLowerCase())).map(p => <button key={p.nickname} className={target === p.nickname ? "person chosen" : "person"} onClick={() => setTarget(p.nickname)}><span className="avatar">{p.nickname[0].toUpperCase()}</span><span><b>{p.nickname}</b><small>{p.role === "owner" ? "Владелец" : "Игрок"} · {p.status}</small></span><ChevronRight size={15}/></button>)}</div><small className="eyebrow action-label">ДЕЙСТВИЯ {target ? "· " + target : ""}</small><div className="action-grid">{[{label:"Кикнуть",icon:UserX},{label:"Забанить",icon:Ban},{label:"Выдать админку",icon:ShieldCheck},{label:"Выдать галочку",icon:BadgeCheck},{label:"Выдать валюту",icon:Coins},{label:"Выдать предмет",icon:Package},{label:"Игровые серверы",icon:Server},{label:"Голосовой чат",icon:Mic}].map(a => <button key={a.label} onClick={() => setNotice(target ? "Демо-действие: " + a.label + " → " + target + ". Серверная защита ещё не подключена." : "Сначала выбери игрока.")}><a.icon size={16}/>{a.label}</button>)}</div><div className="admin-foot">Демо-панель · серверные права ещё не подключены <kbd>ESC</kbd></div></aside></div>}
   {newGame && <div className="overlay"><form className="dialog" onSubmit={createGame}><button type="button" className="close" onClick={() => setNewGame(false)}><X/></button><small className="eyebrow">ТВОРЧЕСТВО</small><h2>Создать игру</h2><p>Добавь страницу своей игры в каталог Vibeko.</p><label>Название игры<input autoFocus value={gameName} onChange={e => setGameName(e.target.value)} placeholder="Например, Star Valley"/></label><button className="primary full">Создать игру</button></form></div>}
-  {selected && <div className="overlay" onClick={() => setSelected(null)}><div className="dialog game-dialog" onClick={e => e.stopPropagation()}><button className="close" onClick={() => setSelected(null)}><X/></button><div className={"game-art " + selected.color}>{selected.emoji}</div><small className="eyebrow">ИГРА VIBEKO</small><h2>{selected.title}</h2><p>{selected.genre} · Создатель: {selected.creator}</p><button className="primary full" onClick={() => setNotice("Подключение к игровым серверам будет добавлено позже.")}><Play size={16}/> Играть</button></div></div>}
+  {selected && <div className="overlay" onClick={() => setSelected(null)}><div className="dialog game-dialog" onClick={e => e.stopPropagation()}><button className="close" onClick={() => setSelected(null)}><X/></button><div className="place-cover"><img src={selected.cover} alt={selected.title} onError={e => {e.currentTarget.style.display="none";}}/></div><small className="eyebrow">VIBEKO PLACE</small><h2>{selected.title}</h2><p>{selected.description || selected.genre} · Создатель: {selected.creator}</p><div className="place-actions"><button className="primary" onClick={() => {setPlaying(selected);setSelected(null);}}><Play size={16}/> Играть</button>{(selected.creator === account.nickname || owner) && <button className="secondary" onClick={() => openEditor(selected)}><Settings size={16}/> Изменить</button>}</div><small className="place-note">Игровой режим работает локально в приложении. Онлайн-мультиплеер пока не подключён.</small></div></div>}
+  {editing && <div className="overlay"><form className="dialog" onSubmit={savePlace}><button type="button" className="close" onClick={() => setEditing(null)}><X/></button><small className="eyebrow">РЕДАКТИРОВАНИЕ PLACE</small><h2>Настройки места</h2><label>Название<input value={editTitle} onChange={e => setEditTitle(e.target.value)} maxLength={48} required/></label><label>Описание<textarea value={editDescription} onChange={e => setEditDescription(e.target.value)} rows={4} maxLength={240} placeholder="Расскажи, что ждёт игроков"/></label><button className="primary full">Сохранить изменения</button></form></div>}
+  {playing && <PlayablePlace game={playing} onExit={() => setPlaying(null)}/ >}
   {notice && <button className="toast" onClick={() => setNotice("")}>{notice}　×</button>}
   </div>;
 }
 
 function GameGrid({ games, onSelect }) {
   if (!games.length) return <div className="empty">Ничего не найдено.</div>;
-  return <div className="game-grid">{games.map(g => <button className="game-card" key={g.id} onClick={() => onSelect(g)}><div className={"game-art " + g.color}><span>{g.emoji}</span><small><Users size={12}/> {g.players}</small></div><b>{g.title}</b><small>{g.genre} · {g.creator}</small></button>)}</div>;
+  return <div className="game-grid">{games.map(g => <button className="game-card" key={g.id} onClick={() => onSelect(g)}><div className={"game-art " + g.color}><img className="game-cover" src={g.cover} alt={g.title} loading="lazy" onError={e => {e.currentTarget.style.display="none";}}/><small><Users size={12}/> {g.players}</small></div><b>{g.title}</b><small>{g.genre} · {g.creator}</small></button>)}</div>;
 }
 function Empty({ icon, title, text }) { return <section className="page"><div className="empty-state">{icon}<h2>{title}</h2><p>{text}</p></div></section>; }
+
+function PlayablePlace({ game, onExit }) {
+  const canvasRef = useRef(null);
+  const [score, setScore] = useState(0);
+  const [help, setHelp] = useState(true);
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    const keys = {};
+    const player = { x: 450, y: 260, r: 16 };
+    const tokens = Array.from({length:12}, () => ({x:35+Math.random()*830,y:35+Math.random()*450,r:8,got:false}));
+    let frame;
+    const down = e => { if (["arrowup","arrowdown","arrowleft","arrowright","w","a","s","d"," "].includes(e.key.toLowerCase())) { keys[e.key.toLowerCase()]=true; if(e.key.startsWith("Arrow")||e.key===" ")e.preventDefault(); } };
+    const up = e => { keys[e.key.toLowerCase()]=false; };
+    window.addEventListener("keydown",down); window.addEventListener("keyup",up);
+    const draw = () => {
+      ctx.clearRect(0,0,900,520);
+      const themes={violet:["#17152f","#a878ff"],blue:["#10243c","#7ed8ff"],orange:["#3b2119","#ffbd75"],green:["#102c25","#9be7a1"]};
+      const [bg,glow]=themes[game.color]||themes.violet;
+      ctx.fillStyle=bg;ctx.fillRect(0,0,900,520);
+      ctx.strokeStyle="rgba(255,255,255,.07)";
+      for(let x=0;x<900;x+=45){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,520);ctx.stroke();}
+      for(let y=0;y<520;y+=45){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(900,y);ctx.stroke();}
+      if(keys.arrowleft||keys.a)player.x-=4;if(keys.arrowright||keys.d)player.x+=4;if(keys.arrowup||keys.w)player.y-=4;if(keys.arrowdown||keys.s)player.y+=4;
+      player.x=Math.max(18,Math.min(882,player.x));player.y=Math.max(18,Math.min(502,player.y));
+      tokens.forEach(t=>{if(t.got)return;ctx.beginPath();ctx.fillStyle=glow;ctx.shadowColor=glow;ctx.shadowBlur=18;ctx.arc(t.x,t.y,t.r,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;if(Math.hypot(player.x-t.x,player.y-t.y)<player.r+t.r+2){t.got=true;setScore(v=>v+1);}});
+      ctx.beginPath();ctx.fillStyle="#fff";ctx.shadowColor=glow;ctx.shadowBlur=22;ctx.arc(player.x,player.y,player.r,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
+      ctx.fillStyle=bg;ctx.beginPath();ctx.arc(player.x-5,player.y-3,2,0,Math.PI*2);ctx.arc(player.x+5,player.y-3,2,0,Math.PI*2);ctx.fill();
+      ctx.fillStyle="rgba(255,255,255,.8)";ctx.font="14px Arial";ctx.fillText("Собирай светящиеся сферы",22,28);
+      if(tokens.every(t=>t.got)){ctx.fillStyle="#fff";ctx.font="bold 32px Arial";ctx.fillText("УРОВЕНЬ ПРОЙДЕН!",310,260);}
+      frame=requestAnimationFrame(draw);
+    };
+    draw();
+    return ()=>{cancelAnimationFrame(frame);window.removeEventListener("keydown",down);window.removeEventListener("keyup",up);};
+  },[game]);
+  return <div className="play-overlay"><div className="play-window"><header><div><b>{game.title}</b><small>Vibeko Place · Счёт: {score}/12</small></div><button className="secondary" onClick={onExit}>Выйти из игры　×</button></header><canvas ref={canvasRef} width="900" height="520"/>{help&&<div className="game-help"><b>Управление</b><span>WASD или стрелки — движение</span><button className="primary" onClick={()=>setHelp(false)}>Понятно, играть</button></div>}</div></div>;
+}
