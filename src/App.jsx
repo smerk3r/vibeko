@@ -92,11 +92,11 @@ export default function App() {
       if (accounts.some(a => a.nickname.toLowerCase() === name.toLowerCase())) return setError("Этот ник уже занят.");
       const role = name.toLowerCase() === "vibeko" ? "owner" : "player";
       const next = [...accounts, { nickname: name, password, role }];
-      setAccounts(next); setAccount({ nickname: name, role });
+      setAccounts(next); setAccount({ nickname: name, role, currency: 0 });
     } else {
       const found = accounts.find(a => a.nickname.toLowerCase() === name.toLowerCase() && a.password === password);
       if (!found) return setError("Неверный ник или пароль.");
-      setAccount({ nickname: found.nickname, role: found.role });
+      setAccount({ nickname: found.nickname, role: found.role, currency: found.currency || 0 });
     }
   }
   function logout() { setAccount(null); setAdmin(false); setTab("home"); }
