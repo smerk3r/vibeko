@@ -9,7 +9,8 @@
     "build": "vite build",
     "desktop": "concurrently -k \"npm:dev\" \"npm:electron\"",
     "electron": "wait-on http://127.0.0.1:5173 && electron .",
-    "dist": "npm run build && electron-builder --win nsis --publish never"
+    "dist": "npm run prepare:icon && npm run build && electron-builder --win nsis --publish never",
+    "prepare:icon": "node scripts/prepare-icon.cjs"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",
@@ -22,14 +23,34 @@
     "electron": "^33.2.1",
     "electron-builder": "^25.1.8",
     "vite": "^6.0.5",
-    "wait-on": "^8.0.1"
+    "wait-on": "^8.0.1",
+    "sharp": "^0.33.5",
+    "png-to-ico": "^2.1.8"
   },
   "build": {
     "appId": "ru.vibeko.desktop",
     "productName": "Vibeko",
-    "directories": { "output": "release" },
-    "files": ["dist/**/*", "electron/**/*", "package.json"],
-    "win": { "target": ["nsis"] },
-    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true }
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "assets/vibeko.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Vibeko"
+    }
   }
 }
