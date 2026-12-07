@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build-windows:
@@ -34,3 +34,13 @@ jobs:
           path: release/*.exe
           if-no-files-found: error
           retention-days: 14
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: vibeko-build-${{ github.run_number }}
+          name: Vibeko Windows build #${{ github.run_number }}
+          target_commitish: ${{ github.sha }}
+          files: release/*.exe
+          generate_release_notes: true
+          prerelease: false
