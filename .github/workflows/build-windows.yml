@@ -30,7 +30,7 @@ jobs:
       - name: Upload Windows installer
         uses: actions/upload-artifact@v4
         with:
-          name: Vibeko-Windows-Setup
+          name: Vibeko-Setup
           path: release/*.exe
           if-no-files-found: error
           retention-days: 14
