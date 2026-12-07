@@ -12,7 +12,13 @@ const load = (key, fallback) => { try { return JSON.parse(localStorage.getItem(k
 export default function App() {
   const [accounts, setAccounts] = useState(() => load("vibeko.accounts", []));
   const [account, setAccount] = useState(() => load("vibeko.session", null));
-  const [games, setGames] = useState(() => load("vibeko.games", initialGames));
+  const [games, setGames] = useState(() => {
+    const saved = load("vibeko.games", initialGames);
+    return saved.map((game, index) => {
+      const preset = initialGames.find(item => item.id === game.id) || initialGames[index % initialGames.length];
+      return { ...preset, ...game, cover: game.cover || preset.cover, description: game.description || preset.description };
+    });
+  });
   const [mode, setMode] = useState("login");
   const [nick, setNick] = useState("");
   const [password, setPassword] = useState("");
@@ -143,7 +149,7 @@ export default function App() {
   {newGame && <div className="overlay"><form className="dialog" onSubmit={createGame}><button type="button" className="close" onClick={() => setNewGame(false)}><X/></button><small className="eyebrow">ТВОРЧЕСТВО</small><h2>Создать игру</h2><p>Добавь страницу своей игры в каталог Vibeko.</p><label>Название игры<input autoFocus value={gameName} onChange={e => setGameName(e.target.value)} placeholder="Например, Star Valley"/></label><button className="primary full">Создать игру</button></form></div>}
   {selected && <div className="overlay" onClick={() => setSelected(null)}><div className="dialog game-dialog" onClick={e => e.stopPropagation()}><button className="close" onClick={() => setSelected(null)}><X/></button><div className="place-cover"><img src={selected.cover} alt={selected.title} onError={e => {e.currentTarget.style.display="none";}}/></div><small className="eyebrow">VIBEKO PLACE</small><h2>{selected.title}</h2><p>{selected.description || selected.genre} · Создатель: {selected.creator}</p><div className="place-actions"><button className="primary" onClick={() => {setPlaying(selected);setSelected(null);}}><Play size={16}/> Играть</button>{(selected.creator === account.nickname || owner) && <button className="secondary" onClick={() => openEditor(selected)}><Settings size={16}/> Изменить</button>}</div><small className="place-note">Игровой режим работает локально в приложении. Онлайн-мультиплеер пока не подключён.</small></div></div>}
   {editing && <div className="overlay"><form className="dialog" onSubmit={savePlace}><button type="button" className="close" onClick={() => setEditing(null)}><X/></button><small className="eyebrow">РЕДАКТИРОВАНИЕ PLACE</small><h2>Настройки места</h2><label>Название<input value={editTitle} onChange={e => setEditTitle(e.target.value)} maxLength={48} required/></label><label>Описание<textarea value={editDescription} onChange={e => setEditDescription(e.target.value)} rows={4} maxLength={240} placeholder="Расскажи, что ждёт игроков"/></label><button className="primary full">Сохранить изменения</button></form></div>}
-  {playing && <PlayablePlace game={playing} onExit={() => setPlaying(null)}/ >}
+  {playing && <PlayablePlace game={playing} onExit={() => setPlaying(null)}/>}
   {notice && <button className="toast" onClick={() => setNotice("")}>{notice}　×</button>}
   </div>;
 }
