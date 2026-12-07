@@ -8,3 +8,103 @@
 .afk-info b{font-size:11px;color:#f0ca78}
 .afk-info small{font-size:9px;line-height:1.4;color:#aaa1a0}
 @media(max-width:850px){.currency-pill{font-size:9px;padding:7px 8px}.afk-info small{font-size:8px}}
+
+
+/* Roblox-inspired Vibeko interface */
+:root{font-family:Arial,Helvetica,sans-serif;color:#191b1f;background:#f2f4f5}
+body{background:#f2f4f5;color:#191b1f;min-width:760px}
+.shell{background:#f2f4f5}
+.sidebar{width:226px;background:#fff;border-right:1px solid #e5e7e9;padding:22px 15px 15px}
+.brand{font-family:Arial,sans-serif;font-size:25px;color:#191b1f;padding-bottom:30px}
+.mark{border-radius:9px;background:#e83b45;box-shadow:none;color:#fff}
+.side-label,.eyebrow{color:#777d83;letter-spacing:1px}
+.nav{color:#393e43;border-radius:8px;font-size:13px;height:42px}
+.nav:hover,.nav.active{background:#f0f1f2;color:#191b1f;box-shadow:none}
+.nav.active svg{color:#e33b45}
+.admin-nav{color:#b72b35}
+.user{border-top:1px solid #e8eaec}
+.user b{color:#191b1f}.user small{color:#747b81}
+.avatar{border-radius:50%;background:#e8eaec;color:#34383c}
+.main{background:#f2f4f5}
+.topbar{height:68px;background:#fff;border-bottom:1px solid #e5e7e9;padding:0 34px;position:sticky;top:0;z-index:5}
+.search{width:min(440px,45vw);background:#f2f4f5;border:1px solid #e3e5e7;border-radius:8px;color:#60676d}
+.search input,.admin-search input{color:#191b1f}
+.search input::placeholder{color:#777e84}
+.primary{background:#e83b45;color:white;box-shadow:none;border-radius:8px}
+.primary:hover{background:#d92f39;filter:none}
+.secondary{background:#f0f1f2;border:1px solid #e0e2e4;color:#25292d;border-radius:8px}
+.icon-btn,.logout{color:#555d63}
+.icon-btn:hover,.logout:hover{background:#f0f1f2}
+.currency-pill{background:#fff7e8;border:1px solid #f1d9a8;color:#8b641e}
+.page{max-width:1320px;padding:30px 34px}
+.page h1,.section-title h2{font-family:Arial,sans-serif;color:#191b1f;letter-spacing:-.5px}
+.page h1{font-size:30px}
+.sub,.page>p{color:#697177}
+.hero{background:linear-gradient(110deg,#25282d,#41464d);border:0;border-radius:12px;min-height:300px;padding:34px 38px;color:#fff}
+.hero-text>small{color:#f5c5c8}
+.hero h1{font-family:Arial,sans-serif;color:#fff;font-size:42px;letter-spacing:-1.5px}
+.hero h1 i,.art-title i{color:#ff737b}
+.hero p{color:#e0e2e4}
+.hero-logo{background:linear-gradient(145deg,#fa5b63,#bc202b);border:1px solid #ffffff55;box-shadow:0 14px 45px #0005;border-radius:30px}
+.stats small{color:#d6d9dc}
+.section-title{margin:31px 0 16px}
+.section-title h2{font-size:21px}
+.link{color:#d8323d}
+.game-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.game-card{gap:8px;color:#191b1f}
+.game-art{height:158px;border-radius:10px;background-color:#dfe3e6}
+.game-art small{background:#202327dd;border:0;color:white}
+.violet{background:linear-gradient(135deg,#b9a2df,#68548e)}
+.blue{background:linear-gradient(135deg,#a4d5ed,#4d829e)}
+.orange{background:linear-gradient(135deg,#f3c18f,#b36a4c)}
+.green{background:linear-gradient(135deg,#a8d7ac,#548b68)}
+.game-card>b{font-size:14px;color:#191b1f}
+.game-card>small{font-size:11px;color:#737b81}
+.game-card:hover .game-art{filter:brightness(.96);transform:translateY(-2px)}
+.banner,.creator-grid button,.profile,.setting{background:#fff;border:1px solid #e4e6e8;border-radius:10px;color:#25292d}
+.banner b,.creator-grid b,.setting b{color:#202428}
+.banner small,.creator-grid small,.setting small{color:#737b81}
+.banner{color:#e33b45}
+.creator-grid svg{color:#e33b45}
+.profile-avatar{border-radius:50%;background:#e83b45}
+.profile h2{color:#191b1f}
+.profile p{color:#737b81}
+.empty-state{border-color:#d7dadd;color:#777}
+.empty-state h2{color:#202428}
+.empty-state p{color:#737b81}
+.footer{border-top:1px solid #e4e6e8;color:#858c91}
+.auth-wrap{background:#f2f4f5;color:#191b1f}
+.auth-art{background:linear-gradient(145deg,#292d32,#484e55)}
+.auth-art .brand{color:#fff}
+.art-title small{color:#ffb6bb}
+.art-title p,.auth-art footer{color:#d0d3d6}
+.auth-side{background:#fff}
+.auth-form h2{font-family:Arial,sans-serif;color:#191b1f}
+.auth-form>p{color:#70787e}
+.auth-form label,.dialog label{color:#363c41}
+.auth-form input,.dialog input{background:#f5f6f7;border:1px solid #dfe2e4;color:#191b1f;border-radius:8px}
+.auth-form input:focus,.dialog input:focus{border-color:#e83b45}
+.captcha{background:#f5f6f7;border:1px solid #dfe2e4;color:#25292d}
+.captcha span{border-color:#8d949a;color:#e83b45}
+.captcha.checked{border-color:#e83b45}
+.switch{color:#737b81}.switch button{color:#d8323d}
+.hint{color:#858c91}
+.dialog{background:#fff;color:#191b1f;border:1px solid #e2e5e7;box-shadow:0 20px 70px #0002}
+.dialog h2{color:#191b1f}.dialog p{color:#70787e}
+.close{background:#f0f1f2;color:#555d63}
+.admin-shade{background:#0007}
+.admin-panel{background:#fff;color:#191b1f;border-left:1px solid #e4e6e8;box-shadow:-15px 0 50px #0002}
+.admin-head h2{color:#191b1f}.admin-head small{color:#d8323d}
+.admin-search{background:#f4f5f6;border:1px solid #e1e4e6;color:#687078}
+.player-list .person{color:#202428}
+.person:hover,.person.chosen{background:#f0f1f2}
+.person small{color:#737b81}
+.action-grid button{background:#f1f2f3;color:#30363b}
+.action-grid button:hover{background:#e7e9eb;color:#171a1d}
+.action-grid svg{color:#d8323d}
+.admin-foot{border-color:#e5e7e9;color:#747c82}
+kbd{border-color:#d6dade;color:#596168}
+.toast{background:#25292d;color:#fff;border:1px solid #454b51}
+.afk-info{background:#fff8e9;border-color:#f1dfb8}
+.afk-info b{color:#8b641e}.afk-info small{color:#81745e}
+@media(max-width:1050px){.sidebar{width:195px}.page{padding:25px 22px}.topbar{padding:0 22px}.game-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
