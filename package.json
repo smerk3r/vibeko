@@ -55,6 +55,6 @@
       "deleteAppDataOnUninstall": false,
       "menuCategory": false
     },
-    "artifactName": "Vibeko-Windows-Setup.${ext}"
+    "artifactName": "Vibeko-Setup.${ext}"
   }
 }
